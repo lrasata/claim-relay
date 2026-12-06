@@ -110,8 +110,17 @@ arrow([(2005, 609), (2005, 742), (1333, 742), (1333, 772)]); label(1820, 734, "C
 # The document parser reads the claim document
 arrow([(2182, 267), (2182, 175), (820, 175)]); label(1560, 166, "reads document")
 
+# Bedrock, called by the document parser when document_extractor = llm
+box(2325, 84, 240, 64, "Bedrock Guardrails", "masks PII, blocks prompt attacks", "ai", 16)
+box(2325, 166, 240, 64, "Amazon Bedrock", "Claude Haiku 5.5 (eu. profile)", "ai", 16)
+ai = STYLES["ai"][1]
+line([(2235, 267), (2235, 116)], ai)
+arrow([(2235, 116), (2323, 116)], color=ai); label(2243, 108, "1 mask", size=13, color=ai)
+arrow([(2235, 198), (2323, 198)], color=ai); label(2243, 190, "2 read", size=13, color=ai)
+
 # Footer
 label(26, 1262, "Each service owns its own data. Each SQS queue sends failed messages to its own dead-letter queue (dashed).")
+label(26, 1286, "The document parser calls Bedrock only when document_extractor = \"llm\"; with \"keyword\" it reads documents with rules. The model only extracts facts; the coverage check decides.")
 
 svg = (
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}">\n'

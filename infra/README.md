@@ -47,15 +47,18 @@ Adding a consumer, or subscribing one to another event, is a one-line change.
 
 Terraform zips `services/claim_intake/src` itself (via the `archive` provider), so there is no separate build step.
 
-## What step 4 adds (6 resources)
+## What step 4 adds (7 resources)
 
 | | Resources |
 |---|---|
-| Function | `claim-relay-dev-document-parser` Lambda (Python 3.12, arm64, 512 MB), triggered by the `claim-relay-dev-document-parser` queue in batches of 10, at most 2 running at once |
+| Function | `claim-relay-dev-document-parser` Lambda (Python 3.12, arm64, 512 MB, 120 s timeout), triggered by the `claim-relay-dev-document-parser` queue in batches of 5, at most 2 running at once |
 | Data | `claim-relay-dev-parsed-claims` DynamoDB table (on-demand) |
-| Permissions | one IAM role that can read its queue and the claim documents, write its own table, and publish to `claim-document-parsed` |
+| Guardrail | `claim-relay-dev-document-parser` Bedrock Guardrail: masks names, emails, phones, addresses, URLs and IBANs, and blocks prompt attacks |
+| Permissions | one IAM role that can read its queue and the claim documents, write its own table, publish to `claim-document-parsed`, apply its Guardrail, and call Claude Haiku 5.5 only through the `eu.` inference profile |
 
-This function bundles `pypdf`, so its package is built first with `python scripts/build_lambda.py document_parser` (see "Deploy it yourself").
+This function bundles `pypdf` and the Anthropic SDK, so its package is built first with `python scripts/build_lambda.py document_parser` (see "Deploy it yourself").
+
+`document_extractor` chooses how documents are read: `keyword` (the default) or `llm`. The Guardrail and permissions exist either way, so switching is a variable change. Before switching to `llm`, do the steps in [Turn on Claude for the document parser](#turn-on-claude-for-the-document-parser).
 
 ## What step 5 adds (10 resources)
 
@@ -127,14 +130,29 @@ terraform apply -var-file=dev.tfvars
 | Add to `services` | Before applying | Check with a new test submission |
 |---|---|---|
 | `claim-intake` | | `POST <api_url>/claims` returns `201`; an item in `claim-relay-dev-claims`, the document in the `documents` bucket |
-| `document-parser` | `python ../../../scripts/build_lambda.py document_parser` (bundles pypdf) | an item in `claim-relay-dev-parsed-claims` |
+| `document-parser` | `python ../../../scripts/build_lambda.py document_parser` (bundles pypdf and the Anthropic SDK) | an item in `claim-relay-dev-parsed-claims` |
 | `coverage-check` | | 3 policies in `claim-relay-dev-policies`, an item in `claim-relay-dev-assessments` |
 | `notification` | | claims that need a review email `adjuster_email` (after step 4) |
 | `audit` | | one item per event in `claim-relay-dev-audit-log` |
 
-A service's queue is created with the service, so nothing piles up in a queue no one reads; events published before their consumer exists are dropped, which is why each check needs a new submission (a new document). `document-parser` requires `claim-intake`, since it reads documents from that service's bucket. The dashboard is created once all five are deployed. With all five (or with `services` removed from `dev.tfvars`, as CI does), the plan says `Plan: 91 to add`.
+A service's queue is created with the service, so nothing piles up in a queue no one reads; events published before their consumer exists are dropped, which is why each check needs a new submission (a new document). `document-parser` requires `claim-intake`, since it reads documents from that service's bucket. The dashboard is created once all five are deployed. With all five (or with `services` removed from `dev.tfvars`, as CI does), the plan says `Plan: 92 to add`.
 
 **4. Confirm two emails.** AWS sends `alert_email` a "Subscription Confirmation" (for alarms) on the first apply, and an "Email Address Verification Request" (from SES, for review emails) when `notification` is added. Click both links once.
+
+## Turn on Claude for the document parser
+
+The document parser reads claim documents with keyword rules until `document_extractor = "llm"`. Claude on Bedrock needs these steps first. Until they're done, every document fails 3 times and lands in the DLQ.
+
+| # | Step | How |
+|---|---|---|
+| 1 | Give CI the Bedrock permissions | `cd infra/ci && terraform apply` (by hand, as always for this stack). It adds Bedrock to the Lambda boundary and lets the deploy role manage Guardrails. |
+| 2 | Deploy the Guardrail | Merge to `main` and approve the `dev` deploy, still with `keyword` |
+| 3 | Enable model access | AWS console → Bedrock (Frankfurt) → **Model access** → request **Claude Haiku 5.5**. Anthropic models ask for a short use-case form the first time. |
+| 4 | Check it works | `aws bedrock-runtime converse --region eu-central-1 --model-id eu.anthropic.claude-haiku-5-5 --messages '[{"role":"user","content":[{"text":"hi"}]}]'` answers instead of `AccessDeniedException` |
+| 5 | Measure it | `python services/document_parser/evals/run_eval.py --extractor llm --guardrail-id $(terraform -chdir=infra/envs/dev output -raw document_parser_guardrail_id) --details` (about 2 cents) |
+| 6 | Switch | A PR that sets the `document_extractor` default to `"llm"` in `variables.tf` (CI deploys without tfvars) |
+
+To switch back, set `document_extractor` to `"keyword"` again: the code, Guardrail and permissions stay.
 
 ## CI/CD with GitHub Actions
 

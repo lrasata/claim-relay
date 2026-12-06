@@ -144,7 +144,7 @@ data "aws_iam_policy_document" "deploy" {
 
   statement {
     sid       = "ReadEverything"
-    actions   = ["sns:Get*", "sns:List*", "sqs:Get*", "sqs:List*", "lambda:Get*", "lambda:List*", "dynamodb:Describe*", "dynamodb:List*", "s3:ListAllMyBuckets", "apigateway:GET", "logs:Describe*", "logs:ListTagsForResource", "cloudwatch:Describe*", "cloudwatch:ListTagsForResource", "iam:Get*", "iam:List*", "kms:DescribeKey", "budgets:ViewBudget", "budgets:ListTagsForResource"]
+    actions   = ["sns:Get*", "sns:List*", "sqs:Get*", "sqs:List*", "lambda:Get*", "lambda:List*", "dynamodb:Describe*", "dynamodb:List*", "s3:ListAllMyBuckets", "apigateway:GET", "logs:Describe*", "logs:ListTagsForResource", "cloudwatch:Describe*", "cloudwatch:ListTagsForResource", "iam:Get*", "iam:List*", "kms:DescribeKey", "budgets:ViewBudget", "budgets:ListTagsForResource", "bedrock:GetInferenceProfile", "bedrock:ListGuardrails"]
     resources = ["*"]
   }
 
@@ -193,6 +193,12 @@ data "aws_iam_policy_document" "deploy" {
       "arn:aws:s3:::${local.prefix}-*-documents-*",
       "arn:aws:s3:::${local.prefix}-*-documents-*/*",
     ]
+  }
+
+  statement {
+    sid       = "Guardrails" # guardrail IDs are random, so scoped to this account and region
+    actions   = ["bedrock:CreateGuardrail", "bedrock:UpdateGuardrail", "bedrock:DeleteGuardrail", "bedrock:GetGuardrail", "bedrock:CreateGuardrailVersion", "bedrock:TagResource", "bedrock:UntagResource", "bedrock:ListTagsForResource"]
+    resources = ["arn:aws:bedrock:${var.region}:${local.account_id}:guardrail/*"]
   }
 
   statement {
@@ -295,6 +301,17 @@ data "aws_iam_policy_document" "lambda_boundary" {
     resources = ["*"]
   }
 
+  # Claude through this account's inference profiles (which run in any region of their
+  # geography, hence the * region on foundation models), and its own Guardrails.
+  statement {
+    sid     = "Bedrock"
+    actions = ["bedrock:InvokeModel", "bedrock:ApplyGuardrail"]
+    resources = [
+      "arn:aws:bedrock:*::foundation-model/anthropic.claude-*",
+      "arn:aws:bedrock:${var.region}:${local.account_id}:inference-profile/*",
+      "arn:aws:bedrock:${var.region}:${local.account_id}:guardrail/*",
+    ]
+  }
 }
 
 resource "aws_iam_policy" "lambda_boundary" {

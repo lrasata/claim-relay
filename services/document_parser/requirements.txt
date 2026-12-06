@@ -1,2 +1,4 @@
 # Runtime dependencies, bundled into the Lambda zip by scripts/build_lambda.py.
 pypdf>=5.0,<7
+# Claude on Bedrock (the "llm" extractor); the [bedrock] extra adds AWS request signing.
+anthropic[bedrock]>=2.17,<3

@@ -38,3 +38,8 @@ output "audit_table" {
   description = "Read one claim's history: python scripts/trace_claim.py <claim_id>"
   value       = one(aws_dynamodb_table.audit_log[*].name)
 }
+
+output "document_parser_guardrail_id" {
+  description = "Bedrock Guardrail the document parser masks documents with. Pass it to the eval: run_eval.py --extractor llm --guardrail-id <id>."
+  value       = one(aws_bedrock_guardrail.document_parser[*].guardrail_id)
+}

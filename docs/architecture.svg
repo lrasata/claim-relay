@@ -103,5 +103,17 @@
 <text x="1820" y="734" text-anchor="start" font-size="14" fill="#555555">CoverageAssessed</text>
 <polyline points="2182,267 2182,175 820,175" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
 <text x="1560" y="166" text-anchor="start" font-size="14" fill="#555555">reads document</text>
+<rect x="2325" y="84" width="240" height="64" rx="8" fill="#fdeef6" stroke="#b0458a" stroke-width="1.6"/>
+<text x="2445.0" y="112.0" text-anchor="middle" font-size="16" fill="#7a1f5c" font-weight="600">Bedrock Guardrails</text>
+<text x="2445.0" y="134.0" text-anchor="middle" font-size="14" fill="#9a3a76">masks PII, blocks prompt attacks</text>
+<rect x="2325" y="166" width="240" height="64" rx="8" fill="#fdeef6" stroke="#b0458a" stroke-width="1.6"/>
+<text x="2445.0" y="194.0" text-anchor="middle" font-size="16" fill="#7a1f5c" font-weight="600">Amazon Bedrock</text>
+<text x="2445.0" y="216.0" text-anchor="middle" font-size="14" fill="#9a3a76">Claude Haiku 5.5 (eu. profile)</text>
+<polyline points="2235,267 2235,116" fill="none" stroke="#b0458a" stroke-width="2"/>
+<polyline points="2235,116 2323,116" fill="none" stroke="#b0458a" stroke-width="2" marker-end="url(#head-ai)"/>
+<text x="2243" y="108" text-anchor="start" font-size="13" fill="#b0458a">1 mask</text>
+<polyline points="2235,198 2323,198" fill="none" stroke="#b0458a" stroke-width="2" marker-end="url(#head-ai)"/>
+<text x="2243" y="190" text-anchor="start" font-size="13" fill="#b0458a">2 read</text>
 <text x="26" y="1262" text-anchor="start" font-size="14" fill="#555555">Each service owns its own data. Each SQS queue sends failed messages to its own dead-letter queue (dashed).</text>
+<text x="26" y="1286" text-anchor="start" font-size="14" fill="#555555">The document parser calls Bedrock only when document_extractor = "llm"; with "keyword" it reads documents with rules. The model only extracts facts; the coverage check decides.</text>
 </svg>

@@ -5,6 +5,9 @@
     python services/document_parser/evals/run_eval.py --check            # exit 1 below baseline
     python services/document_parser/evals/run_eval.py --write-baseline   # after a reviewed improvement
 
+    # Claude on Bedrock (calls AWS, costs about 2 cents; needs the deployed Guardrail):
+    python services/document_parser/evals/run_eval.py --extractor llm --guardrail-id <id> --details
+
 The metrics table is also appended to $GITHUB_STEP_SUMMARY when it is set (CI).
 """
 
@@ -75,7 +78,23 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="exit 1 if a metric is below the baseline")
     parser.add_argument("--tolerance", type=float, default=0.0, help="allowed drop below the baseline")
     parser.add_argument("--write-baseline", action="store_true", help="save these metrics as the new baseline")
+    llm = parser.add_argument_group("llm extractor (calls Bedrock)")
+    llm.add_argument("--guardrail-id", help="ID of the deployed Guardrail (terraform output document_parser_guardrail_id)")
+    llm.add_argument("--model-id", default="eu.anthropic.claude-haiku-5-5")
+    llm.add_argument("--effort", default="low", choices=["low", "medium", "high"])
+    llm.add_argument("--region", default="eu-central-1")
     args = parser.parse_args()
+
+    if args.extractor == "llm":
+        if not args.guardrail_id:
+            parser.error("--extractor llm needs --guardrail-id")
+        # The handler reads its settings from the environment, as on Lambda.
+        os.environ.update({
+            "GUARDRAIL_ID": args.guardrail_id,
+            "MODEL_ID": args.model_id,
+            "MODEL_EFFORT": args.effort,
+            "AWS_REGION": args.region,
+        })
 
     results = harness.run(harness.EXTRACTORS[args.extractor])
     current = harness.metrics(results)

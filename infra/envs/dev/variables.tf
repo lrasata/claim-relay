@@ -82,3 +82,37 @@ variable "audit_retention_days" {
   type        = number
   default     = 365
 }
+
+variable "document_extractor" {
+  description = "How the document parser reads claim documents: \"keyword\" rules, or \"llm\" (Bedrock Guardrails + Claude). Switch to llm only after enabling model access in Bedrock (see infra/README.md)."
+  type        = string
+  default     = "keyword"
+
+  validation {
+    condition     = contains(["keyword", "llm"], var.document_extractor)
+    error_message = "document_extractor must be \"keyword\" or \"llm\"."
+  }
+}
+
+variable "document_parser_model_id" {
+  description = "Bedrock inference profile the document parser calls. The eu. profile keeps requests inside EU regions."
+  type        = string
+  default     = "eu.anthropic.claude-haiku-5-5"
+}
+
+variable "document_parser_model_effort" {
+  description = "Claude's effort level for claim extraction (low, medium, high): higher thinks longer and costs more. Chosen with the eval."
+  type        = string
+  default     = "low"
+
+  validation {
+    condition     = contains(["low", "medium", "high"], var.document_parser_model_effort)
+    error_message = "document_parser_model_effort must be low, medium or high."
+  }
+}
+
+variable "document_parser_model_price_per_mtok" {
+  description = "USD per million tokens, only for the EstimatedCostUsd metric. Defaults are Anthropic's list prices for Haiku 5.5; check Bedrock's pricing page for your region."
+  type        = object({ input = number, output = number })
+  default     = { input = 0.10, output = 0.50 }
+}

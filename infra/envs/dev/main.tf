@@ -64,6 +64,9 @@ module "queue" {
   topic_arns      = { for event in each.value : event => module.topic[event].arn }
   alarm_topic_arn = aws_sns_topic.alarms.arn # rewritten into a readable email, see alerts.tf
   filter_policies = lookup(local.consumer_filters, each.key, {})
+
+  # 6x the Lambda timeout, as AWS recommends; the document parser waits on a model.
+  visibility_timeout_seconds = each.key == "document-parser" ? 6 * local.document_parser_timeout : 180
 }
 
 # ---------------------------------------------------------------- alerts
