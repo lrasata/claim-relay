@@ -2,6 +2,7 @@
 aliases the keyword extractor looks for. One list for every reader:
 
 - extraction.py: keyword rules (the aliases);
+- llm_extraction.py: the closed enums in the model's output schema (the canonical names);
 - the coverage check's policies.json test: every covered peril must be one of these.
 
 Plain data, no imports, so other packages can load this file by path.

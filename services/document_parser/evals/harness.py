@@ -1,7 +1,7 @@
 """Golden-set evaluation of claim extraction, and of the coverage decision through it. No AWS calls.
 
 Each case is a synthetic claim letter in golden/ with human-checked labels in labels.json.
-An extractor (today only the keyword one) runs on every letter; its output is compared
+An extractor (keyword rules, or Claude on Bedrock) runs on every letter; its output is compared
 with the labels and also run through the coverage check's rules against the case's
 policy, so a change in extraction shows up as a change in decisions too.
 
@@ -109,7 +109,15 @@ def keyword_extractor(content: bytes, content_type: str, today: date) -> ParsedC
     return parse_claim(content, content_type)
 
 
-EXTRACTORS: dict[str, Extractor] = {"keyword": keyword_extractor}
+def llm_extractor(content: bytes, content_type: str, today: date) -> ParsedClaim:
+    """Bedrock Guardrails + Claude, exactly as the Lambda runs them. Calls AWS: needs
+    credentials, AWS_REGION, MODEL_ID and GUARDRAIL_ID (run_eval.py sets them from flags)."""
+    from document_parser_service.handler import parse_with_llm  # imports boto3 and anthropic
+
+    return parse_with_llm(content, content_type, today)[0]
+
+
+EXTRACTORS: dict[str, Extractor] = {"keyword": keyword_extractor, "llm": llm_extractor}
 
 
 @dataclass(frozen=True)

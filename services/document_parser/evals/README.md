@@ -1,8 +1,8 @@
 # Document parser evals
 
-A golden set of 25 synthetic claim letters with human-checked labels, used to measure how well an extractor reads claim documents. Today it measures the keyword extractor (v1). The planned LLM extractor will be measured against the same baseline ([plan](../../../docs/plans/ai-extension.md)).
+A golden set of 25 synthetic claim letters with human-checked labels, used to measure how well an extractor reads claim documents: the keyword extractor (v1) and Claude on Bedrock, against the same baseline ([plan](../../../docs/plans/ai-extension.md)).
 
-Everything here runs offline: no AWS, no model calls. None of it goes into the Lambda package, which is built from `src/` only.
+Everything here runs offline except the `--extractor llm` run, which calls Bedrock. None of it goes into the Lambda package, which is built from `src/` only.
 
 ```
 golden/        # one .txt per claim letter; cases marked "pdf" are turned into PDFs at run time
@@ -25,6 +25,14 @@ After an intended improvement, review the mismatches and commit the new baseline
 ```bash
 python services/document_parser/evals/run_eval.py --write-baseline
 ```
+
+### Claude (live, calls Bedrock)
+
+```bash
+python services/document_parser/evals/run_eval.py --extractor llm   --guardrail-id "$(terraform -chdir=infra/envs/dev output -raw document_parser_guardrail_id)" --details
+```
+
+This runs the same Guardrail and the same prompt as the Lambda (`handler.parse_with_llm`). It needs AWS credentials, Bedrock model access for Claude Haiku 5.5 and the deployed Guardrail. 25 letters cost about 2 cents. `--effort low|medium|high` compares effort levels. Its results aren't gated yet; that comes with the live eval in CI (PR 3).
 
 ## Metrics
 

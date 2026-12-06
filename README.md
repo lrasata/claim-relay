@@ -31,7 +31,7 @@ Every queue has a dead-letter queue (DLQ): a message that fails 3 times is parke
 | Service | Listens to | Publishes | Owns |
 |---|---|---|---|
 | [Claim intake](services/claim_intake/) | HTTP `POST /claims` | `ClaimSubmitted` | `claims` table, `documents` bucket |
-| [Document parser](services/document_parser/) | `ClaimSubmitted` | `ClaimDocumentParsed` | `parsed-claims` table |
+| [Document parser](services/document_parser/) | `ClaimSubmitted` | `ClaimDocumentParsed` | `parsed-claims` table, a Bedrock Guardrail |
 | [Coverage check](services/coverage_check/) | `ClaimDocumentParsed` | `CoverageAssessed` | `assessments` table, policy terms |
 | [Notification](services/notification/) | `CoverageAssessed` | nothing | `notifications` table (sent log) |
 | [Audit](services/audit/) | all three events | nothing | `audit-log` table |
@@ -101,7 +101,7 @@ Only `ClaimSubmitted` carries the claimant's name and email. Later events, logs 
 
 ## Tech stack
 
-Python 3.12 · AWS Lambda · API Gateway · SNS · SQS · DynamoDB · S3 · SES · CloudWatch · X-Ray · Terraform · GitHub Actions (OIDC, no stored AWS keys)
+Python 3.12 · AWS Lambda · API Gateway · SNS · SQS · DynamoDB · S3 · SES · Amazon Bedrock (Claude Haiku 5.5, Guardrails) · CloudWatch · X-Ray · Terraform · GitHub Actions (OIDC, no stored AWS keys)
 
 The stack is 100% serverless: no servers to patch, capacity follows traffic automatically (including bursts, like a wave of claims after a storm), and it costs close to nothing while idle.
 
@@ -124,7 +124,7 @@ Next, the document parser will read claim documents with Claude (Amazon Bedrock)
 | Step | What it adds | Status |
 |---|---|---|
 | 1. Eval harness | 25 synthetic claim letters with human-checked labels, metrics, and a keyword-extractor baseline that CI guards | Done |
-| 2. LLM extraction | Claude Haiku 5.5 on Bedrock reads the document after Bedrock Guardrails mask personal data. Output limited to the canonical perils and item categories, cost and token metrics, Terraform and IAM. Off by default (`document_extractor = "keyword"`) | Planned |
+| 2. LLM extraction | Claude Haiku 5.5 on Bedrock reads the document after Bedrock Guardrails mask personal data. Output limited to the canonical perils and item categories, cost and token metrics, Terraform and IAM. Off by default (`document_extractor = "keyword"`) | In review ([#1](https://github.com/lrasata/claim-relay/pull/1)) |
 | 3. Live eval in CI | The golden set runs against Bedrock on document parser changes; the PR fails below minimum scores or the baseline | Planned |
 | 4. `CoverageAssessed` v2 consumers | Notification and audit accept v1 and v2 | Planned |
 | 5. Sub-limits | Per-category limits (jewellery, bicycles), published as `CoverageAssessed` v2 | Planned |
