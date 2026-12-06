@@ -1,0 +1,8 @@
+Policy: pol_home_plus_002
+Incident: water damage
+Date of incident: 2026-01-19
+
+The washing machine hose came loose overnight and water ran through the floor into
+the flat below. Our parquet, the kitchen units and the neighbour's ceiling are damaged.
+Contractor estimate attached. Total claimed: EUR 8,750.
+Our deductible is EUR 150.

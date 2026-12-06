@@ -1,0 +1,29 @@
+[
+  {
+    "policy_id": "pol_home_basic_001",
+    "product_name": "Home Basic",
+    "covered_perils": ["fire", "lightning", "storm", "theft", "water_damage"],
+    "deductible": 250,
+    "coverage_limit": 10000,
+    "valid_from": "2026-01-01",
+    "valid_to": "2026-12-31"
+  },
+  {
+    "policy_id": "pol_home_plus_002",
+    "product_name": "Home Plus",
+    "covered_perils": ["accidental_damage", "fire", "flood", "glass_breakage", "lightning", "storm", "theft", "vandalism", "water_damage"],
+    "deductible": 150,
+    "coverage_limit": 25000,
+    "valid_from": "2025-07-01",
+    "valid_to": "2026-06-30"
+  },
+  {
+    "policy_id": "pol_contents_003",
+    "product_name": "Contents Cover (renters)",
+    "covered_perils": ["fire", "lightning", "theft", "vandalism", "water_damage"],
+    "deductible": 100,
+    "coverage_limit": 8000,
+    "valid_from": "2026-03-01",
+    "valid_to": "2027-02-28"
+  }
+]

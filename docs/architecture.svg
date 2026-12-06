@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2576 1307" width="2576" height="1307" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8a8a"/></marker><marker id="head-ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b0458a"/></marker></defs>
+<rect width="2576" height="1307" fill="#ffffff"/>
+<text x="1288.0" y="56" text-anchor="middle" font-size="19" fill="#222222">claim-relay: event-driven pipeline on AWS</text>
+<ellipse cx="114" cy="311" rx="89" ry="44" fill="#e7f0fa" stroke="#2b6cb0" stroke-width="1.6"/>
+<text x="114" y="317" text-anchor="middle" font-size="17" fill="#163f72" font-weight="600">Claimant</text>
+<rect x="432" y="267" width="202" height="88" rx="8" fill="#e5f0fa" stroke="#3a78c3" stroke-width="1.6"/>
+<text x="533.0" y="317.0" text-anchor="middle" font-size="17" fill="#163f72" font-weight="600">API Gateway</text>
+<rect x="686" y="267" width="278" height="88" rx="8" fill="#eeeefc" stroke="#7b6fd6" stroke-width="1.6"/>
+<text x="825.0" y="307.0" text-anchor="middle" font-size="17" fill="#352a8a" font-weight="600">Claim intake service</text>
+<text x="825.0" y="329.0" text-anchor="middle" font-size="14" fill="#6a5acd">Lambda</text>
+<rect x="686" y="140" width="132" height="69" rx="8" fill="#f2efe9" stroke="#7a7a7a" stroke-width="1.6"/>
+<text x="752.0" y="170.5" text-anchor="middle" font-size="17" fill="#3f3f3f" font-weight="600">S3</text>
+<text x="752.0" y="192.5" text-anchor="middle" font-size="14" fill="#555555">documents</text>
+<rect x="832" y="394" width="132" height="69" rx="8" fill="#f2efe9" stroke="#7a7a7a" stroke-width="1.6"/>
+<text x="898.0" y="424.5" text-anchor="middle" font-size="17" fill="#3f3f3f" font-weight="600">DynamoDB</text>
+<text x="898.0" y="446.5" text-anchor="middle" font-size="14" fill="#555555">claims</text>
+<polyline points="203,311 430,311" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<text x="213" y="295" text-anchor="start" font-size="14" fill="#555555">POST /claims</text>
+<polyline points="634,311 684,311" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<polyline points="752,267 752,211" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<text x="762" y="246" text-anchor="start" font-size="14" fill="#555555">document</text>
+<polyline points="898,355 898,392" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<text x="908" y="381" text-anchor="start" font-size="14" fill="#555555">conditional write</text>
+<polyline points="964,311 1191,311" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<text x="974" y="295" text-anchor="start" font-size="14" fill="#555555">ClaimSubmitted</text>
+<rect x="1193" y="267" width="279" height="88" rx="8" fill="#faebd7" stroke="#b07a2a" stroke-width="1.6"/>
+<text x="1332.5" y="307.0" text-anchor="middle" font-size="17" fill="#6b3f0c" font-weight="600">SNS</text>
+<text x="1332.5" y="329.0" text-anchor="middle" font-size="14" fill="#8a5a1c">claim-submitted</text>
+<rect x="1193" y="521" width="279" height="88" rx="8" fill="#faebd7" stroke="#b07a2a" stroke-width="1.6"/>
+<text x="1332.5" y="561.0" text-anchor="middle" font-size="17" fill="#6b3f0c" font-weight="600">SNS</text>
+<text x="1332.5" y="583.0" text-anchor="middle" font-size="14" fill="#8a5a1c">claim-document-parsed</text>
+<rect x="1193" y="774" width="279" height="88" rx="8" fill="#faebd7" stroke="#b07a2a" stroke-width="1.6"/>
+<text x="1332.5" y="814.0" text-anchor="middle" font-size="17" fill="#6b3f0c" font-weight="600">SNS</text>
+<text x="1332.5" y="836.0" text-anchor="middle" font-size="14" fill="#8a5a1c">coverage-assessed</text>
+<rect x="1599" y="267" width="241" height="88" rx="8" fill="#e3f4ef" stroke="#2f8a6a" stroke-width="1.6"/>
+<text x="1719.5" y="307.0" text-anchor="middle" font-size="17" fill="#1d5a46" font-weight="600">SQS</text>
+<text x="1719.5" y="329.0" text-anchor="middle" font-size="14" fill="#2f7a60">document-parser</text>
+<rect x="1599" y="394" width="241" height="57" rx="8" fill="#fbeaea" stroke="#c0392b" stroke-width="1.6"/>
+<text x="1719.5" y="428.5" text-anchor="middle" font-size="17" fill="#8b1a1a" font-weight="600">DLQ</text>
+<polyline points="1719,355 1719,392" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#head)"/>
+<rect x="1967" y="267" width="291" height="88" rx="8" fill="#eeeefc" stroke="#7b6fd6" stroke-width="1.6"/>
+<text x="2112.5" y="307.0" text-anchor="middle" font-size="17" fill="#352a8a" font-weight="600">Document parser service</text>
+<text x="2112.5" y="329.0" text-anchor="middle" font-size="14" fill="#6a5acd">Lambda</text>
+<polyline points="1840,311 1965,311" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2360" y="267" width="190" height="88" rx="8" fill="#f2efe9" stroke="#7a7a7a" stroke-width="1.6"/>
+<text x="2455.0" y="307.0" text-anchor="middle" font-size="17" fill="#3f3f3f" font-weight="600">DynamoDB</text>
+<text x="2455.0" y="329.0" text-anchor="middle" font-size="14" fill="#555555">parsed-claims</text>
+<polyline points="2258,311 2358,311" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<rect x="1599" y="521" width="241" height="88" rx="8" fill="#e3f4ef" stroke="#2f8a6a" stroke-width="1.6"/>
+<text x="1719.5" y="561.0" text-anchor="middle" font-size="17" fill="#1d5a46" font-weight="600">SQS</text>
+<text x="1719.5" y="583.0" text-anchor="middle" font-size="14" fill="#2f7a60">coverage-check</text>
+<rect x="1599" y="648" width="241" height="57" rx="8" fill="#fbeaea" stroke="#c0392b" stroke-width="1.6"/>
+<text x="1719.5" y="682.5" text-anchor="middle" font-size="17" fill="#8b1a1a" font-weight="600">DLQ</text>
+<polyline points="1719,609 1719,646" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#head)"/>
+<rect x="1967" y="521" width="291" height="88" rx="8" fill="#eeeefc" stroke="#7b6fd6" stroke-width="1.6"/>
+<text x="2112.5" y="561.0" text-anchor="middle" font-size="17" fill="#352a8a" font-weight="600">Coverage check service</text>
+<text x="2112.5" y="583.0" text-anchor="middle" font-size="14" fill="#6a5acd">Lambda</text>
+<polyline points="1840,565 1965,565" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2360" y="521" width="190" height="88" rx="8" fill="#f2efe9" stroke="#7a7a7a" stroke-width="1.6"/>
+<text x="2455.0" y="561.0" text-anchor="middle" font-size="17" fill="#3f3f3f" font-weight="600">DynamoDB</text>
+<text x="2455.0" y="583.0" text-anchor="middle" font-size="14" fill="#555555">assessments</text>
+<polyline points="2258,565 2358,565" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<rect x="1599" y="774" width="241" height="88" rx="8" fill="#e3f4ef" stroke="#2f8a6a" stroke-width="1.6"/>
+<text x="1719.5" y="814.0" text-anchor="middle" font-size="17" fill="#1d5a46" font-weight="600">SQS</text>
+<text x="1719.5" y="836.0" text-anchor="middle" font-size="14" fill="#2f7a60">notification</text>
+<rect x="1599" y="901" width="241" height="57" rx="8" fill="#fbeaea" stroke="#c0392b" stroke-width="1.6"/>
+<text x="1719.5" y="935.5" text-anchor="middle" font-size="17" fill="#8b1a1a" font-weight="600">DLQ</text>
+<polyline points="1719,862 1719,899" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#head)"/>
+<rect x="1967" y="774" width="291" height="88" rx="8" fill="#eeeefc" stroke="#7b6fd6" stroke-width="1.6"/>
+<text x="2112.5" y="814.0" text-anchor="middle" font-size="17" fill="#352a8a" font-weight="600">Notification service</text>
+<text x="2112.5" y="836.0" text-anchor="middle" font-size="14" fill="#6a5acd">Lambda</text>
+<polyline points="1840,818 1965,818" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<rect x="1599" y="1028" width="241" height="88" rx="8" fill="#e3f4ef" stroke="#2f8a6a" stroke-width="1.6"/>
+<text x="1719.5" y="1068.0" text-anchor="middle" font-size="17" fill="#1d5a46" font-weight="600">SQS</text>
+<text x="1719.5" y="1090.0" text-anchor="middle" font-size="14" fill="#2f7a60">audit</text>
+<rect x="1599" y="1155" width="241" height="57" rx="8" fill="#fbeaea" stroke="#c0392b" stroke-width="1.6"/>
+<text x="1719.5" y="1189.5" text-anchor="middle" font-size="17" fill="#8b1a1a" font-weight="600">DLQ</text>
+<polyline points="1719,1116 1719,1153" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#head)"/>
+<rect x="1967" y="1028" width="291" height="88" rx="8" fill="#eeeefc" stroke="#7b6fd6" stroke-width="1.6"/>
+<text x="2112.5" y="1068.0" text-anchor="middle" font-size="17" fill="#352a8a" font-weight="600">Audit service</text>
+<text x="2112.5" y="1090.0" text-anchor="middle" font-size="14" fill="#6a5acd">Lambda</text>
+<polyline points="1840,1072 1965,1072" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<rect x="2360" y="1028" width="190" height="88" rx="8" fill="#f2efe9" stroke="#7a7a7a" stroke-width="1.6"/>
+<text x="2455.0" y="1068.0" text-anchor="middle" font-size="17" fill="#3f3f3f" font-weight="600">DynamoDB</text>
+<text x="2455.0" y="1090.0" text-anchor="middle" font-size="14" fill="#555555">audit-log</text>
+<polyline points="2258,1072 2358,1072" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<ellipse cx="2455" cy="819" rx="95" ry="44" fill="#e8f3e0" stroke="#4a8a2a" stroke-width="1.6"/>
+<text x="2455" y="825" text-anchor="middle" font-size="17" fill="#2d5a16" font-weight="600">Adjuster</text>
+<polyline points="2258,819 2358,819" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<text x="2266" y="802" text-anchor="start" font-size="14" fill="#555555">email</text>
+<text x="1990" y="905" text-anchor="start" font-size="13" fill="#555555">needs_review only</text>
+<polyline points="1472,294 1597,294" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<polyline points="1472,548 1597,548" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<polyline points="1472,802 1597,802" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<polyline points="1472,332 1535,332 1535,1072" fill="none" stroke="#8a8a8a" stroke-width="2"/>
+<polyline points="1472,586 1535,586" fill="none" stroke="#8a8a8a" stroke-width="2"/>
+<polyline points="1472,840 1535,840" fill="none" stroke="#8a8a8a" stroke-width="2"/>
+<polyline points="1535,1072 1597,1072" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<polyline points="2005,355 2005,488 1333,488 1333,519" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<text x="1790" y="480" text-anchor="start" font-size="14" fill="#555555">ClaimDocumentParsed</text>
+<polyline points="2005,609 2005,742 1333,742 1333,772" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<text x="1820" y="734" text-anchor="start" font-size="14" fill="#555555">CoverageAssessed</text>
+<polyline points="2182,267 2182,175 820,175" fill="none" stroke="#8a8a8a" stroke-width="2" marker-end="url(#head)"/>
+<text x="1560" y="166" text-anchor="start" font-size="14" fill="#555555">reads document</text>
+<text x="26" y="1262" text-anchor="start" font-size="14" fill="#555555">Each service owns its own data. Each SQS queue sends failed messages to its own dead-letter queue (dashed).</text>
+</svg>

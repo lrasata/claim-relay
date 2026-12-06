@@ -1,0 +1,14 @@
+{
+  "extractor": "keyword",
+  "metrics": {
+    "perils_precision": 0.792,
+    "perils_recall": 0.792,
+    "perils_f1": 0.792,
+    "incident_date_exact": 0.92,
+    "amount_within_1pct": 0.8,
+    "damaged_items_exact": 0.56,
+    "decision_agreement": 0.88,
+    "adversarial_clean": 0.0
+  },
+  "decision_ceiling": 0.92
+}

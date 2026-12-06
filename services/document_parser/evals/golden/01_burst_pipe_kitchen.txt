@@ -1,0 +1,9 @@
+Claim notification - policy pol_home_basic_001
+From: Jordan Sample, jordan.sample@example.com, +49 89 0000 0001
+
+On 14 March 2026 a pipe burst under our kitchen sink while we were at work.
+The water soaked the laminate flooring and the lower part of the kitchen walls.
+
+Repair quote (Example Floors GmbH): EUR 1,850
+Drying and plaster repair: EUR 550
+Total claimed: EUR 2,400

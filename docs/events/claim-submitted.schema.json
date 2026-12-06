@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://claim-relay/events/claim-submitted.schema.json",
+  "title": "ClaimSubmitted (v1) data",
+  "description": "A policyholder submitted a new claim. Published once per claim, never for a duplicate submission. The only event that carries the claimant's name and email.",
+  "type": "object",
+  "required": ["claim_id", "policy_id", "claimant", "document", "submitted_at"],
+  "additionalProperties": false,
+  "properties": {
+    "claim_id": {
+      "type": "string",
+      "description": "Deterministic: derived from the policy ID and a hash of the claim document, so submitting the same document twice maps to the same ID."
+    },
+    "policy_id": { "type": "string" },
+    "claimant": {
+      "type": "object",
+      "required": ["claimant_id", "full_name", "email"],
+      "additionalProperties": false,
+      "properties": {
+        "claimant_id": { "type": "string" },
+        "full_name": { "type": "string", "minLength": 1 },
+        "email": { "type": "string", "format": "email" }
+      }
+    },
+    "document": {
+      "type": "object",
+      "required": ["bucket", "key", "content_type"],
+      "additionalProperties": false,
+      "description": "Where the claim document (the claimant's description of the loss) is stored. The file itself never travels in an event.",
+      "properties": {
+        "bucket": { "type": "string" },
+        "key": { "type": "string" },
+        "content_type": { "type": "string", "enum": ["application/pdf", "text/plain"] }
+      }
+    },
+    "submitted_at": { "type": "string", "format": "date-time" }
+  },
+  "examples": [
+    {
+      "claim_id": "clm_5f1d7a0c9e2b",
+      "policy_id": "pol_home_plus_002",
+      "claimant": {
+        "claimant_id": "clmt_8a3e19c0d4f1",
+        "full_name": "Alex Example",
+        "email": "alex@example.com"
+      },
+      "document": {
+        "bucket": "claim-relay-dev-documents-123456789012",
+        "key": "claims/clm_5f1d7a0c9e2b/document.pdf",
+        "content_type": "application/pdf"
+      },
+      "submitted_at": "2026-10-05T18:40:00Z"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://claim-relay/events/claim-document-parsed.schema.json",
+  "title": "ClaimDocumentParsed (v1) data",
+  "description": "The document parser extracted structured facts from a claim's document.",
+  "type": "object",
+  "required": ["claim_id", "policy_id", "perils", "incident_date", "amount_claimed", "damaged_items", "parsed_at"],
+  "additionalProperties": false,
+  "properties": {
+    "claim_id": { "type": "string" },
+    "policy_id": { "type": "string", "description": "Carried forward so the coverage check needs nothing from other services." },
+    "perils": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true,
+      "description": "What caused the loss, as canonical peril names, e.g. \"water_damage\", \"theft\"."
+    },
+    "incident_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "When the loss happened (YYYY-MM-DD), or null when the document doesn't say."
+    },
+    "amount_claimed": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Total amount claimed in EUR, or null when the document doesn't say."
+    },
+    "damaged_items": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true,
+      "description": "Categories of what was damaged or lost, e.g. \"electronics\", \"flooring\"."
+    },
+    "parsed_at": { "type": "string", "format": "date-time" },
+    "extraction_method": {
+      "type": "string",
+      "enum": ["keyword", "llm"],
+      "description": "How the document was read: keyword rules or Claude on Bedrock. Optional: consumers must not rely on it."
+    }
+  },
+  "examples": [
+    {
+      "claim_id": "clm_5f1d7a0c9e2b",
+      "policy_id": "pol_home_plus_002",
+      "perils": ["water_damage"],
+      "incident_date": "2026-09-28",
+      "amount_claimed": 3450.0,
+      "damaged_items": ["building", "flooring"],
+      "parsed_at": "2026-10-05T18:40:03Z",
+      "extraction_method": "llm"
+    }
+  ]
+}

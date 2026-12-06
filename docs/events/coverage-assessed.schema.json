@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://claim-relay/events/coverage-assessed.schema.json",
+  "title": "CoverageAssessed (v1) data",
+  "description": "The coverage check compared a parsed claim with its policy and decided what happens next.",
+  "type": "object",
+  "required": ["claim_id", "policy_id", "decision", "reasons", "perils", "covered_perils", "uncovered_perils", "incident_date", "amount_claimed", "deductible", "coverage_limit", "payable_estimate", "assessed_at"],
+  "additionalProperties": false,
+  "properties": {
+    "claim_id": { "type": "string" },
+    "policy_id": { "type": "string" },
+    "product_name": { "type": "string", "description": "From the policy catalogue, for the adjuster email. Optional: consumers must tolerate its absence." },
+    "damaged_items": { "type": "array", "items": { "type": "string" }, "description": "Copied from ClaimDocumentParsed. Optional, like product_name." },
+    "decision": {
+      "type": "string",
+      "enum": ["covered", "needs_review", "not_covered"],
+      "description": "not_covered when a rule rules the claim out, needs_review when a rule can't decide it, otherwise covered. Only needs_review notifies an adjuster."
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["outside_policy_period", "peril_not_covered", "below_deductible", "partly_covered", "above_limit", "high_value", "missing_incident_date", "missing_amount", "missing_peril"]
+      },
+      "description": "Every rule that fired, in a fixed order. Empty for a covered claim."
+    },
+    "perils": { "type": "array", "items": { "type": "string" } },
+    "covered_perils": { "type": "array", "items": { "type": "string" }, "description": "Perils the policy covers." },
+    "uncovered_perils": { "type": "array", "items": { "type": "string" }, "description": "Perils the policy doesn't cover." },
+    "incident_date": { "type": ["string", "null"], "format": "date" },
+    "amount_claimed": { "type": ["number", "null"], "minimum": 0 },
+    "deductible": { "type": "number", "minimum": 0, "description": "EUR, from the policy." },
+    "coverage_limit": { "type": "number", "minimum": 0, "description": "EUR per claim, from the policy." },
+    "payable_estimate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "min(amount_claimed, coverage_limit) - deductible, at least 0; 0 when not_covered; null when the amount is unknown. An estimate for the adjuster, not a payment."
+    },
+    "assessed_at": { "type": "string", "format": "date-time" }
+  },
+  "examples": [
+    {
+      "claim_id": "clm_5f1d7a0c9e2b",
+      "policy_id": "pol_home_plus_002",
+      "product_name": "Home Plus",
+      "damaged_items": ["building", "flooring"],
+      "decision": "covered",
+      "reasons": [],
+      "perils": ["water_damage"],
+      "covered_perils": ["water_damage"],
+      "uncovered_perils": [],
+      "incident_date": "2026-09-28",
+      "amount_claimed": 3450.0,
+      "deductible": 150,
+      "coverage_limit": 25000,
+      "payable_estimate": 3300.0,
+      "assessed_at": "2026-10-05T18:40:05Z"
+    }
+  ]
+}
